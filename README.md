@@ -1,4 +1,5 @@
 # Env Finder
+<img width="1129" height="690" alt="Screenshot 2026-12-13 at 9 54 20 PM" src="https://github.com/user-attachments/assets/60500b69-a9df-4c10-bdd6-3f5b437fcfc1" />
 
 A small Electron app that scans your folders for `.env` files and collects every token in them (**key, value and project name**) into one searchable table, so you have it the next time you need it.
 

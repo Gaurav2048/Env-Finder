@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Env Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">.env</span>
+      <span class="brand-name">Finder</span>
+    </div>
+    <div class="roots" id="roots"></div>
+    <button class="ghost" id="addRoot">+ Folder</button>
+    <div class="spacer"></div>
+    <button class="primary" id="scanBtn">Scan</button>
+  </header>
+
+  <div class="statusbar" id="status"></div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search key, value or project…  (Ctrl/⌘ F)" />
+    <select id="project"><option value="">All projects</option></select>
+    <div class="filters" id="filters">
+      <button data-f="real" class="on">Real</button>
+      <button data-f="template">Templates</button>
+      <button data-f="missing">Missing</button>
+      <button data-f="all">All</button>
+    </div>
+    <select id="sort">
+      <option value="project">Group by project</option>
+      <option value="key">Sort by key</option>
+      <option value="mtime">Recently modified</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="showValues" /> Show values</label>
+  </div>
+
+  <main class="table-wrap" id="tableWrap">
+    <table class="tokens">
+      <thead>
+        <tr><th class="c-key">Key</th><th class="c-val">Value</th><th class="c-proj">Project</th><th class="c-file">File</th><th class="c-act"></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <span class="lock" id="lock"></span>
+    <div class="spacer"></div>
+    <button class="link" id="settingsBtn">Excluded folders</button>
+    <button class="link" id="exportCsv">Export CSV</button>
+    <button class="link" id="exportJson">Export JSON</button>
+    <button class="link" id="clearMissingBtn">Forget missing files</button>
+    <button class="link" id="storeBtn">Show vault file</button>
+  </footer>
+
+  <dialog id="settings">
+    <h3>Excluded folder names</h3>
+    <p class="muted">Folders with these names are skipped while scanning. One per line.</p>
+    <textarea id="skipInput" rows="14"></textarea>
+    <div class="dialog-actions">
+      <button class="ghost" id="skipCancel">Cancel</button>
+      <button class="primary" id="skipSave">Save</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

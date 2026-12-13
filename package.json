@@ -1,0 +1,15 @@
+{
+  "name": "env-finder",
+  "version": "1.0.0",
+  "description": "Scan your folders for .env files and keep a searchable record of them.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "shortcut": "node scripts/desktop-shortcut.js",
+    "autostart": "node scripts/autostart.js",
+    "autostart:off": "node scripts/autostart.js off"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}
